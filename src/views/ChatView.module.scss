@@ -1,0 +1,372 @@
+@import '../styles/variables.scss';
+
+.chatContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f7f9fd; // Matches the Matches/Questionnaire premium light grey-blue background
+  position: relative;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 1. Brand Back App Header with Verified Identity matching Screen 8 */
+.chatHeader {
+  height: 64px;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+
+  .btnBack {
+    background: none;
+    border: none;
+    color: #0257cd; // Premium brand blue active chevron
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin-right: -4px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #f1f5f9;
+    }
+
+    .backChevronIcon {
+      stroke-width: 2.5px;
+    }
+  }
+
+  .hostIdentity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    text-align: left;
+
+    .avatarWrapper {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+
+      .avatarImg {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      }
+
+      /* Active Green status badge in bottom right corner of the landlord avatar */
+      .statusActiveDot {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 11px;
+        height: 11px;
+        background-color: #22c55e; // Solid vibrant green
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+      }
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+
+      .hostName {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.2px;
+      }
+
+      .verifiedSubtext {
+        font-size: 11.5px;
+        color: #64748b;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* 2. Messages lists container frame */
+.messagesWindow {
+  flex: 1;
+  padding: 16px 18px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Message Bubble deck rows */
+.bubbleRow {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  animation: slideFadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &.userMessage {
+    align-self: flex-end;
+    align-items: flex-end;
+
+    .bubble {
+      background-color: #0257cd; // RoomMatch dynamic solid Blue
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 12px 16px;
+      border-radius: 18px 18px 4px 18px; /* Tail styled layout */
+      box-shadow: 0 1.5px 3px rgba(2, 87, 205, 0.08);
+    }
+  }
+
+  &.landlordMessage {
+    align-self: flex-start;
+    align-items: flex-start;
+
+    .bubble {
+      background-color: #f1f5f9; // Comfortable soft grey as in mockup
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 12px 16px;
+      border-radius: 18px 18px 18px 4px; /* Tail styled layout */
+    }
+  }
+
+  .bubble {
+    text-align: left;
+    word-break: break-word;
+  }
+
+  /* Timestamp metadata with optional look read support */
+  .timestamp {
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-top: 5px;
+    font-weight: 500;
+    padding: 0 4px;
+  }
+}
+
+/* 3. Safe verified security card banner layout */
+.privacyBoxNotice {
+  background-color: #eff6ff; // Light blue tint
+  border: 1px solid rgba(2, 87, 205, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  margin: 8px 0;
+  box-shadow: 0 1px 4px rgba(2, 87, 205, 0.02);
+
+  .shieldIconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0257cd;
+    flex-shrink: 0;
+  }
+
+  .privacyText {
+    font-size: 12px;
+    color: #1e40af; // Deep cozy blue text
+    line-height: 1.5;
+    margin: 0;
+
+    strong {
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+  }
+}
+
+/* 4. Horizontal active suggestion pills list */
+.icebreakersRail {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px;
+  overflow-x: auto;
+  background-color: transparent;
+  scrollbar-width: none;
+  border-top: 1px solid rgba(15, 23, 42, 0.03);
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iceChip {
+    padding: 9px 18px;
+    border-radius: 100px;
+    background-color: #edf2f7; // Greyish blueprint chips matching mockup screenshot
+    border: 1.2px solid rgba(15, 23, 42, 0.04);
+    color: #0257cd; // Premium matching blue texts
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      background-color: #e2e8f0;
+      transform: translateY(-0.5px);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+/* Typing simulator dots */
+.typingStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+
+  .typingDots {
+    display: flex;
+    gap: 3px;
+
+    .dot {
+      width: 4px;
+      height: 4px;
+      background-color: #94a3b8;
+      border-radius: 50%;
+      animation: bounceTyping 1s infinite alternate;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+/* 5. Clean responsive input control bar */
+.inputFooterBar {
+  padding: 12px 16px 20px;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* Blue circle outline plus icon button wrapper */
+  .btnPlusCircle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: none;
+    color: #0257cd; // Blue RoomMatch primary
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: #f1f5f9;
+      transform: scale(1.05);
+    }
+  }
+
+  .textInputWrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+
+    .chatInput {
+      width: 100%;
+      height: 44px;
+      background-color: #edf2f7; // Gray backdrop box as requested by layout
+      border: none;
+      border-radius: 24px;
+      padding: 0 18px;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s;
+
+      &::placeholder {
+        color: #64748b;
+      }
+
+      &:focus {
+        background-color: #e2e8f0;
+      }
+    }
+  }
+
+  /* Send submit active button */
+  .btnSendSubmit {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #0257cd; // Brand Solid blue block
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(2, 87, 205, 0.15);
+
+    &:hover {
+      background-color: #024ebb;
+      transform: scale(1.03);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
+@keyframes slideFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceTyping {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+

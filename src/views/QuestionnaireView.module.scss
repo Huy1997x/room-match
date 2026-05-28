@@ -1,0 +1,387 @@
+@import '../styles/variables.scss';
+
+.screenWrapper {
+  width: 100%;
+  height: 100%;
+  background-color: #f7f9fd; // Premium mockup light grey-blue background
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Clean Top Navigation Bar with centered title */
+.navigationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: $surface; // #ffffff
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+
+  .navTitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+    text-align: center;
+  }
+}
+
+/* Tab Line Progress Fill */
+.activeStepProgressBar {
+  width: 100%;
+  height: 3.5px;
+  background-color: #e2e8f0; // Solid grey base line across full-width
+
+  .progressFillIndicator {
+    width: 35%; // Aligned with the mockup tab accent span (~35-40%)
+    height: 100%;
+    background-color: #0257cd;
+  }
+}
+
+/* 2. Main Scrollable Form Body Container */
+.container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Large Heading Section */
+.headerSection {
+  text-align: left;
+  margin-bottom: 4px;
+
+  .mainHeadingTitle {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.5px;
+  }
+
+  .subtextInstruction {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+/* Gold / Warm lighting Profile Sphere */
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+
+.avatarWrapper {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* Creative CSS-only studio warm glow gradient matching preview exactly */
+.goldLightingGradient {
+  background: radial-gradient(circle at 50% 115%, #ffe1b5 0%, #b45309 40%, #1e1b4b 90%, #020617 100%);
+}
+
+.loadedUserPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploadLabelBtn {
+  background: none;
+  border: none;
+  color: #0257cd;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 12px;
+  cursor: pointer;
+  outline: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Inputs & Labels */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.formInputField {
+  width: 100%;
+  height: 48px;
+  background-color: $surface; // #ffffff
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: $radius-md;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: #0257cd;
+    box-shadow: 0 0 0 3px rgba(2, 87, 205, 0.06);
+  }
+}
+
+.formTextareaField {
+  width: 100%;
+  background-color: $surface;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: $radius-md;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #1e293b;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: #0257cd;
+    box-shadow: 0 0 0 3px rgba(2, 87, 205, 0.06);
+  }
+}
+
+.unitSuffix {
+  position: absolute;
+  right: 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* 3. Tiêu chí checklist block */
+.chipsFormBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.chipsTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.chipsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.chip {
+  background-color: $surface;
+  border: 1.2px solid rgba(15, 23, 42, 0.08);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.15);
+  }
+
+  &.active {
+    background-color: #eff6ff; // Light tint blue
+    border-color: #0257cd; // Premium brand blue
+    color: #0257cd;
+  }
+}
+
+/* 4. Hình thức thuê */
+.rentalStyles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-top: 6px;
+
+  .heading {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.2px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .styleCard {
+    background-color: $surface;
+    border: 1.5px solid rgba(15, 23, 42, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      background-color: #fafbfc;
+      border-color: rgba(15, 23, 42, 0.15);
+    }
+
+    &.selected {
+      border-color: #0257cd; // Aligned with mockup dark blue selected border style
+      box-shadow: 0 4px 14px rgba(2, 87, 205, 0.04);
+    }
+
+    .iconCircle {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: rgba(2, 87, 205, 0.08); // soft matching light blue icon backing block
+      color: #0257cd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .usersIconColor {
+      color: #0257cd;
+    }
+
+    .cardTexts {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+
+      h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+      }
+
+      p {
+        font-size: 11.5px;
+        color: #64748b;
+        line-height: 1.4;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* Aligned Promo utility container */
+.promoBanner {
+  background-color: #f1f5f9; // exact matching mockup banner color grey background
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  margin-top: 6px;
+
+  h5 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  p {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0;
+  }
+}
+
+/* CTA submit buttons */
+.btnSubmit {
+  width: 100%;
+  min-height: 52px;
+  background-color: #0257cd; // Exact brand blue of RoomMatch
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 12px; // Rounded as in mockup screenshot
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(2, 87, 205, 0.25);
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 10px;
+  padding: 16px 24px; /* Generous top/bottom padding as requested */
+
+  &:hover {
+    background-color: #024ebb;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}

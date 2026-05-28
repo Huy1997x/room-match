@@ -1,0 +1,171 @@
+@import '../styles/variables.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 88px; /* Added bottom padding to raise content above bottom navigation bar */
+  height: 100%;
+  overflow-y: auto;
+  background-color: #f7f9fd; // Clean mockup light grey-blue background
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  text-align: center;
+}
+
+/* 1. Main Profile Top Card */
+.profileCard {
+  background-color: $surface; // #ffffff
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  padding: 28px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.02);
+}
+
+.avatarContainer {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  padding: 4px;
+  background-color: $surface;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.userAvatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.userName {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 10px;
+  letter-spacing: -0.3px;
+}
+
+.verifiedBadgeContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e8f1fc; // Light blue pill background
+  color: #0257cd; // Premium brand blue
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  font-weight: 600;
+
+  .shieldIcon {
+    color: #0257cd;
+    flex-shrink: 0;
+  }
+}
+
+.userBio {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569; // Soft dark text
+  max-width: 310px;
+  margin: 0;
+  text-align: center;
+}
+
+/* 2. Account Settings Box Card */
+.settingsCard {
+  background-color: $surface;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.02);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settingsHeader {
+  padding: 16px 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba($border, 0.5);
+
+  h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.optionRow {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid rgba($border, 0.5);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+
+  .leftGroup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+  }
+
+  .itemIcon {
+    color: #1e293b; // Deep Charcoal as shown in mockup
+    flex-shrink: 0;
+  }
+
+  .arrowChevron {
+    color: #334155;
+    flex-shrink: 0;
+  }
+}
+
+/* Logout row specs (No chevron, red highlights) */
+.logoutRow {
+  .itemIconRed {
+    color: #dc2626; // Logout door icon red
+    flex-shrink: 0;
+  }
+
+  .logoutText {
+    color: #dc2626 !important; // Red text matching mockup
+    font-weight: 600;
+  }
+}

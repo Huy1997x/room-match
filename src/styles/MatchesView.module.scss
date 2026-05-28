@@ -1,0 +1,369 @@
+@import '../styles/variables.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f7f9fd; // Soft premium grey-blue mockup canvas
+  text-align: left;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.scrollContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 88px; /* Added padding under bottom footer to scroll content fully */
+  display: flex;
+  flex-direction: column;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Header Section matching ExploreView (Bộ lọc) and NotificationsView */
+.navigationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  background-color: $surface;
+  border-bottom: 1px solid rgba($border, 0.7);
+  flex-shrink: 0;
+  z-index: 10;
+
+  .backBtn {
+    background: none;
+    border: none;
+    color: $text-primary;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0,0,0,0.05);
+    }
+  }
+
+  .navTitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: -0.3px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .rightPlaceholder {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* 1. Header block */
+.headerBlock {
+  display: none; // No longer needed under clean centered header title
+}
+
+/* 2. Horizontal filter pills segment row */
+.segmentRow {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0 20px;
+
+  .chip {
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    background-color: #e2e8f0; // Off-white/greyish inactive pill background
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      background-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    &.active {
+      background-color: #0257cd; // RoomMatch deep premium brand blue!
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 87, 205, 0.16);
+    }
+  }
+}
+
+/* 3. Match cards column list */
+.listColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.matchCard {
+  background-color: #ffffff; // Solid clean card surfaces
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  border-radius: 18px; // Highly rounded corners matching mockup
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    border-color: rgba(2, 87, 205, 0.1);
+  }
+
+  /* Thumbnail on the left with similarity ratio green badge overlay */
+  .thumbArea {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    .roomThumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .similarityScore {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background-color: #10b981; // Green check overlay background
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      letter-spacing: -0.2px;
+    }
+  }
+
+  /* Center info summarizer text block */
+  .detailArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+    text-align: left;
+
+    .cardTitle {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0257cd; // Premium brand blue pricing text
+      margin: 0;
+    }
+
+    .dateRow {
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      .calendarIcon {
+        color: #94a3b8;
+      }
+    }
+  }
+
+  /* Right-hand side vertical column consisting of absolute badges and sub-links */
+  .statusBadgeArea {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 90px; // matches image thumb area height for vertical alignment symmetry
+    flex-shrink: 0;
+
+    .statusTag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: -0.1px;
+
+      &.connected {
+        background-color: #e6f4ea; // very soft mockup green
+        color: #139a6c;
+      }
+
+      &.pending {
+        background-color: #f3e8ff; // very soft lilac
+        color: #7c3aed;
+      }
+    }
+  }
+
+  /* Bottom right sub-elements */
+  .bottomRightInfo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    .verifiedText {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0257cd; // Verified status label blue
+    }
+
+    .bottomLinkBtn {
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0257cd;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #024ebb;
+      }
+    }
+
+    /* Overlapping user/landlord avatar picture stack */
+    .avatarsGroup {
+      display: flex;
+      align-items: center;
+
+      .miniavatar {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #ffffff;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .miniavatarMore {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background-color: #0257cd;
+        color: #ffffff;
+        font-size: 9px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ffffff;
+        margin-left: -8px; // overlap offset
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      }
+    }
+  }
+}
+
+/* 4. Dashed suggestion box at container footer */
+.suggestionBlock {
+  background-color: #eff6ff; // Soft mockup blue interior fill background
+  border: 1.5px dashed rgba(2, 87, 205, 0.2); // Blue dotted/dashed style bounding box
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  margin-top: 24px;
+
+  .historyIconCircle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(2, 87, 205, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0257cd;
+  }
+
+  .clockIcon {
+    color: #0257cd;
+  }
+
+  .suggestionHeading {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .suggestionParagraph {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 260px;
+  }
+
+  .btnActionBlock {
+    height: 48px;
+    width: 145px;
+    background-color: #0257cd; // solid brand Blue CTA
+    color: #ffffff;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(2, 87, 205, 0.2);
+    transition: background-color 0.15s ease, transform 0.1s;
+
+    &:hover {
+      background-color: #024ebb;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

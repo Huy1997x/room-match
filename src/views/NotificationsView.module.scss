@@ -1,0 +1,299 @@
+@import '../styles/variables.scss';
+
+.notifContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fafbfc; /* Comfy light theme canvas */
+  overflow: hidden;
+}
+
+/* Header Section matching ExploreView (Bộ lọc) */
+.navigationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  background-color: $surface;
+  border-bottom: 1px solid rgba($border, 0.7);
+  flex-shrink: 0;
+  z-index: 10;
+
+  .backBtn {
+    background: none;
+    border: none;
+    color: $text-primary;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0,0,0,0.05);
+    }
+  }
+
+  .navTitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: -0.3px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Right Action to clear all counts as an icon button */
+  .markReadBtn {
+    background: none;
+    border: none;
+    color: #0257cd; /* Solid primary blue */
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(2, 87, 205, 0.08);
+    }
+  }
+}
+
+/* Scroll area with card list */
+.scrollContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px 88px; /* Added elegant bottom padding to prevent bottom nav overlay */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  /* Hide scrollbars for slick looks in mobile iframe */
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+.notifSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHeading {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #475569; /* Slate secondary */
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+  text-align: left;
+}
+
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Notification Item Card layout rules */
+.notifCard {
+  background-color: $surface;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    background-color: #fafbfc;
+    transform: translateY(-1px);
+  }
+
+  &.unread {
+    /* Slightly distinct shading or soft glow if needed */
+  }
+
+  /* Specific icon rings */
+  .iconCircle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .roomMatchIcon {
+    background-color: #eff6ff;
+  }
+  .requestAcceptedIcon {
+    background-color: #f0fdf4;
+  }
+  .identityVerifiedIcon {
+    background-color: #e0e7ff;
+  }
+  .completeProfileIcon {
+    background-color: #f1f5f9;
+  }
+
+  .iconBlue {
+    color: #0257cd;
+  }
+  .iconGreen {
+    color: #10b981;
+  }
+  .iconIndigo {
+    color: #4f46e5;
+  }
+  .iconGray {
+    color: #64748b;
+  }
+
+  /* Info block styling targeting Inter */
+  .cardInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .cardHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .cardTitle {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .cardTime {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .cardSubtext {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.45;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  /* Blue notification dot on unread items styled like mockup */
+  .unreadDot {
+    width: 6.5px;
+    height: 6.5px;
+    background-color: #0257cd; /* Match mockup blue spot */
+    border-radius: 50%;
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* Prime Promotion Box Card conforming strictly to design design spec */
+.promoCard {
+  background-color: #0257cd; /* The precise royal blue of roommatch */
+  background-image: linear-gradient(135deg, #0257cd 0%, #1e40af 100%);
+  border-radius: 16px;
+  padding: 24px 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 15px -3px rgba(2, 87, 205, 0.2);
+  margin-top: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px -3px rgba(2, 87, 205, 0.3);
+  }
+
+  .badgePill {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.22);
+    color: white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 40px;
+    text-transform: capitalize;
+  }
+
+  .promoTitle {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.4px;
+    margin: 0;
+  }
+
+  .promoDescription {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.45;
+    margin: 0 0 4px 0;
+    font-weight: 450;
+  }
+
+  /* Clean white button with dark font centered or aligned left */
+  .promoBtn {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #0257cd;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+    border: none;
+    outline: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      background-color: #f8fafc;
+      transform: scale(1.03);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

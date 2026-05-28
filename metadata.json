@@ -1,0 +1,6 @@
+{
+  "name": "RoomMatch",
+  "description": "A elegant mobile-first rental marketplace for browsing rooms, matching with shared housing, and connecting with verified housemates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,505 @@
+@import '../styles/variables.scss';
+
+.container {
+  width: 100%;
+  height: 100%;
+  background-color: #f8fafc; // Match light theme bg
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header Section */
+.navigationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  background-color: $surface;
+  border-bottom: 1px solid rgba($border, 0.7);
+
+  .backBtn {
+    background: none;
+    border: none;
+    color: $text-primary;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0,0,0,0.05);
+    }
+  }
+
+  .navTitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: -0.3px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .resetTextLink {
+    background: none;
+    border: none;
+    color: #0257cd; // Real primary blue
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(2, 87, 205, 0.08);
+    }
+  }
+}
+
+/* Sub-text spacing */
+.subTextDescription {
+  padding: 16px 20px 8px;
+  font-size: 13.5px;
+  color: $text-secondary;
+  line-height: 1.5;
+  background-color: #f8fafc;
+  margin: 0;
+}
+
+/* Scrollable Main Area */
+.scrollableContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 20px 100px; // Padding on bottom to allow scrolling above sticky btn
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background-color: #f8fafc;
+}
+
+/* Common Section Container */
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+
+  .sectionHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+
+    .budgetValueBadge {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0257cd;
+    }
+  }
+}
+
+/* Upper-case labels */
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Input elements styling */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  position: relative;
+
+  .inputLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-secondary;
+    margin-bottom: 6px;
+  }
+}
+
+/* Dropdown Selector Input */
+.dropdownSelector {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  background-color: $surface;
+  border: 1px solid rgba($border, 0.9);
+  border-radius: $radius-md;
+  padding: 0 16px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    border-color: $text-muted;
+  }
+
+  .selectedValueText {
+    flex: 1;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: $text-primary;
+    margin-left: 12px;
+  }
+
+  .arrowChevronIcon {
+    color: $text-muted;
+  }
+}
+
+/* Icon pre-wrap backgrounds matching mockup image styling colors */
+.iconPreWrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.iconCity {
+    background-color: rgba(#3b82f6, 0.1);
+    color: #3b82f6;
+  }
+
+  &.iconDistrict {
+    background-color: rgba(#8946e6, 0.1);
+    color: #8946e6;
+  }
+
+  &.iconWard {
+    background-color: rgba(#10b981, 0.1);
+    color: #10b981;
+  }
+
+  &.iconStreet {
+    background-color: rgba(15, 23, 42, 0.05);
+    color: $text-secondary;
+  }
+}
+
+/* Dropdown floating suggestions list menu */
+.dropdownMenu {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  background-color: $surface;
+  border: 1px solid rgba($border, 0.8);
+  border-radius: $radius-md;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  z-index: 100;
+  max-height: 180px;
+  overflow-y: auto;
+
+  .dropdownItem {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: $text-primary;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #f1f5f9;
+    }
+
+    &.selectedItem {
+      background-color: rgba(#0257cd, 0.08);
+      color: #0257cd;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Text block for street input container */
+.textInputContainer {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  background-color: $surface;
+  border: 1px solid rgba($border, 0.9);
+  border-radius: $radius-md;
+  padding: 0 16px;
+
+  .streetInput {
+    flex: 1;
+    height: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: $text-primary;
+    margin-left: 12px;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+}
+
+/* Segmented Budget controller layout row */
+.quickBudgetRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+  scrollbar-width: none; // hide scrollbar in Firefox
+
+  &::-webkit-scrollbar {
+    display: none; // hide scrollbar in Chrome/Safari
+  }
+
+  .quickBudgetBtn {
+    flex: 1;
+    min-width: 68px;
+    height: 38px;
+    background-color: $surface;
+    border: 1px solid rgba($border, 0.8);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      border-color: $text-muted;
+      color: $text-primary;
+    }
+
+    &.selected {
+      background-color: rgba(#0257cd, 0.08);
+      border-color: #0257cd;
+      color: #0257cd;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Budget Range Slider bar stylesheet */
+.sliderGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+
+  .mainSliderBar {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background-color: rgba($border, 0.8);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #0257cd;
+      box-shadow: 0 2px 6px rgba(2, 87, 205, 0.4);
+      transition: transform 0.1s ease;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    &::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #0257cd;
+      border: none;
+      box-shadow: 0 2px 6px rgba(2, 87, 205, 0.4);
+      transition: transform 0.1s ease;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .sliderCaptions {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 500;
+    color: $text-muted;
+  }
+}
+
+/* 2-Column Amenities list layout */
+.amenitiesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  .amenityCard {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    background-color: $surface;
+    border: 1px solid rgba($border, 0.8);
+    border-radius: $radius-md;
+    padding: 0 14px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      border-color: $text-muted;
+    }
+
+    .amenityIcon {
+      color: $text-secondary;
+      display: flex;
+      align-items: center;
+    }
+
+    .amenityNameText {
+      font-size: 13px;
+      font-weight: 500;
+      color: $text-secondary;
+    }
+
+    /* Active selected design specs */
+    &.activeAmenity {
+      background-color: rgba(#0257cd, 0.08);
+      border-color: #0257cd;
+
+      .amenityIcon {
+        color: #0257cd;
+      }
+
+      .amenityNameText {
+        color: #0257cd;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* Segmented selector capsulated block for Rent mode styles */
+.segmentedControl {
+  display: flex;
+  background-color: #cbd5e1; // Subtle gray capsule background from screenshot
+  padding: 4px;
+  border-radius: 12px;
+  height: 44px;
+
+  .segmentBtn {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: $text-secondary;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.activeSegment {
+      background-color: $surface;
+      color: $text-primary;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+  }
+}
+
+/* Security Protection Area Banner */
+.verifiedProtectionCard {
+  display: flex;
+  gap: 14px;
+  background-color: rgba(#3b82f6, 0.08);
+  border: 1px solid rgba(#3b82f6, 0.15);
+  border-radius: $radius-md;
+  padding: 16px;
+  margin-top: 10px;
+
+  .verifiedShieldIcon {
+    color: #0257cd;
+    flex-shrink: 0;
+  }
+
+  .verifiedInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h6 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0257cd;
+      margin: 0;
+    }
+
+    p {
+      font-size: 11.5px;
+      color: $text-secondary;
+      line-height: 1.4;
+      margin: 0;
+    }
+  }
+}
+
+/* Footer sticky Apply Bar float position */
+.footerStickyActionZone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: $surface;
+  border-top: 1px solid rgba($border, 0.7);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+
+  .applyFiltersBtn {
+    width: 100%;
+    height: 48px;
+    background-color: #0257cd; // Real primary blue from screen
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 87, 205, 0.25);
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #024ebb;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}

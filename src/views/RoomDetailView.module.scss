@@ -1,0 +1,610 @@
+@import '../styles/variables.scss';
+
+.detailContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fafbfc;
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollableContent {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 32px;
+
+  /* Scroll bar hidden for sleek look */
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Custom top brand header matching Home Header look and feel */
+.customHeader {
+  height: 52px;
+  background-color: $surface;
+  border-bottom: 1px solid rgba($border, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+  z-index: 90;
+
+  .leftHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .backBtn {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    color: #475569;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(#475569, 0.08);
+      color: #0257cd;
+    }
+
+    .backArrow {
+      color: currentColor;
+    }
+  }
+
+  .logoBrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #0257cd;
+
+    .brandIcon {
+      color: #0257cd;
+    }
+
+    .headerLogo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0257cd;
+    }
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .iconAction {
+      background: none;
+      border: none;
+      color: #1e293b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #0257cd;
+      }
+    }
+  }
+}
+
+/* Immersive tall image carousel */
+.carouselSection {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background-color: #e2e8f0;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  .carouselImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .navBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    z-index: 10;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.65);
+    }
+
+    &.prev {
+      left: 12px;
+    }
+
+    &.next {
+      right: 12px;
+    }
+  }
+}
+
+/* Margin padding block for core details */
+.contentBlock {
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  text-align: left;
+}
+
+/* Title and localization address */
+.introHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .mainTitle {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+
+  .locationText {
+    font-size: 14px;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+
+    .locationIcon {
+      color: #6b7280;
+    }
+  }
+}
+
+/* Rent highlights blue pill box */
+.pricingCard {
+  background-color: #eff6ff; /* Soft sky blue tint */
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgba(191, 219, 254, 0.4);
+
+  .price {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0257cd; /* Deep blue price accent */
+    letter-spacing: -0.3px;
+  }
+
+  .utilityNotice {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+}
+
+/* Stylized section titles in Inter */
+.sectionTitle {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 2px;
+  letter-spacing: -0.2px;
+}
+
+/* Description paragraph settings */
+.descriptionSection {
+  .descParagraph {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+}
+
+/* Grid parameters for amenities lists */
+.amenitiesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amenitiesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  .amenityChip {
+    background-color: #f3f4f6; /* Modern cool gray box background */
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.15s ease;
+
+    .iconWrapper {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .blueIcon {
+      color: #0257cd;
+    }
+
+    .blueIconSvg {
+      color: #0257cd;
+      fill: #0257cd;
+      width: 18px;
+      height: 18px;
+    }
+
+    .parkingSign {
+      color: #0257cd;
+      font-weight: 900;
+      font-size: 18px;
+      font-family: sans-serif;
+    }
+
+    .amenityText {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      color: #111827;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Reviews alignment section */
+.reviewsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewHeadingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .ratingBadge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #0257cd; /* The rating star is blue in the mockup! */
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+
+    .starIcon {
+      fill: #0257cd;
+      stroke: #0257cd;
+    }
+  }
+}
+
+/* Elena's review container */
+.reviewBox {
+  background-color: #f9fafb;
+  border: 1px solid rgba(229, 231, 235, 0.7);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .reviewHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+
+      .reviewerName {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .reviewerTime {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 12px;
+        color: #6b7280;
+        font-weight: 400;
+      }
+    }
+  }
+
+  .reviewContent {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    color: #374151;
+    line-height: 1.55;
+    font-weight: 400;
+    text-align: left;
+  }
+}
+
+/* Schematic location map section */
+.mapSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.staticMapBox {
+  background-color: #f9fafb;
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.015);
+
+  .mapVisual {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background-color: #93c5fd; /* Soft sky backing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .svgMapCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+
+      .river {
+        fill: none;
+        stroke: #60a5fa;
+        stroke-width: 16px;
+        stroke-linecap: round;
+        opacity: 0.55;
+      }
+
+      .park {
+        fill: #a7f3d0;
+        opacity: 0.6;
+      }
+
+      .road {
+        stroke: #ffffff;
+        opacity: 0.85;
+      }
+
+      .majorRoad {
+        fill: none;
+        stroke: #f3f4f6;
+        opacity: 0.95;
+      }
+    }
+
+    /* Pulse home pin button */
+    .pulseHalo {
+      position: relative;
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(2, 87, 205, 0.2);
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+      .centerPinHouse {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #0257cd; /* Solid brand blue circle */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+
+        .houseIconInside {
+          width: 15px;
+          height: 15px;
+          fill: currentColor;
+        }
+      }
+    }
+  }
+
+  .infoBox {
+    padding: 16px 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .mapCardTitle {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .mapCardAddress {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .btnMapRedirect {
+      width: 100%;
+      height: 40px;
+      background-color: $surface;
+      border: 1.5px solid #0257cd;
+      color: #0257cd;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: rgba(2, 87, 205, 0.05);
+      }
+    }
+  }
+}
+
+/* Rules / Regulations section */
+.generalRulesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.regulationsCard {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1.5px solid #edf2f7;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+
+  .regItem {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .regIcon {
+      color: #1e293b;
+      flex-shrink: 0;
+    }
+
+    .regLabel {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #1e293b;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Sticky Bottom footer CTA drawer - properly fixed inside flex layout wrapper */
+.stickyCtaFooter {
+  height: 80px;
+  background-color: $surface;
+  border-top: 1px solid rgba(229, 231, 235, 0.8);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 10px;
+  z-index: 100;
+  flex-shrink: 0;
+
+  .btnUtilTrigger {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    background-color: $surface;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: #0257cd;
+      color: #0257cd;
+      background-color: rgba(2, 87, 205, 0.04);
+    }
+  }
+
+  .btnCtaSubmit {
+    flex: 1;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #0257cd; /* Solid royal blue button */
+    color: white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #004fb9;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
