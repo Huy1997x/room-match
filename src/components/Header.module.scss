@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .header {
   height: 52px;
@@ -6,10 +6,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 16px;
-  background: rgba($surface, 0.85);
+  background: rgba(variables.$surface, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba($border, 0.4);
+  border-bottom: 1px solid rgba(variables.$border, 0.4);
   position: relative;
   z-index: 90;
 
@@ -17,7 +17,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: $primary;
+    color: variables.$primary;
     text-decoration: none;
     cursor: pointer;
 
@@ -37,7 +37,7 @@
   .title {
     font-size: 16px;
     font-weight: 600;
-    color: $text-primary;
+    color: variables.$text-primary;
     text-align: center;
     position: absolute;
     left: 50%;
@@ -54,7 +54,7 @@
       border: none;
       outline: none;
       cursor: pointer;
-      color: $text-secondary;
+      color: variables.$text-secondary;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -65,8 +65,8 @@
       position: relative;
 
       &:hover {
-        background: rgba($card, 0.8);
-        color: $text-primary;
+        background: rgba(variables.$card, 0.8);
+        color: variables.$text-primary;
       }
 
       .badge {
@@ -76,8 +76,8 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: $primary;
-        border: 1.5px solid $surface;
+        background-color: variables.$primary;
+        border: 1.5px solid variables.$surface;
       }
     }
   }

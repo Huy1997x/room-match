@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .mapContainer {
   flex: 1;
@@ -24,28 +24,28 @@
 
   .river {
     fill: none;
-    stroke: rgba($primary, 0.4);
+    stroke: rgba(variables.$primary, 0.4);
     stroke-width: 24px;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .park {
-    fill: rgba($success, 0.15);
-    stroke: rgba($success, 0.2);
+    fill: rgba(variables.$success, 0.15);
+    stroke: rgba(variables.$success, 0.2);
     stroke-width: 1.5px;
   }
 
   .road {
     fill: none;
-    stroke: rgba($border, 0.6);
+    stroke: rgba(variables.$border, 0.6);
     stroke-width: 5px;
     stroke-linecap: round;
   }
 
   .majorRoad {
     fill: none;
-    stroke: rgba($border, 0.9);
+    stroke: rgba(variables.$border, 0.9);
     stroke-width: 8px;
     stroke-linecap: round;
   }
@@ -56,14 +56,14 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background-color: rgba($surface, 0.8);
+  background-color: rgba(variables.$surface, 0.8);
   backdrop-filter: blur(8px);
   padding: 6px 12px;
-  border-radius: $radius-sm;
-  border: 1px solid rgba($border, 0.6);
+  border-radius: variables.$radius-sm;
+  border: 1px solid rgba(variables.$border, 0.6);
   font-size: 11px;
   font-weight: 600;
-  color: $text-secondary;
+  color: variables.$text-secondary;
   pointer-events: none;
   z-index: 5;
 }
@@ -71,14 +71,14 @@
 /* Price Pins Pinpoint Styles */
 .pricePin {
   position: absolute;
-  background-color: $primary;
+  background-color: variables.$primary;
   color: white;
   padding: 4px 10px;
   border-radius: 12px;
   font-family: 'Outfit', sans-serif;
   font-size: 11.5px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba($primary, 0.4);
+  box-shadow: 0 4px 12px rgba(variables.$primary, 0.4);
   cursor: pointer;
   transform: translate(-50%, -100%);
   display: flex;
@@ -96,25 +96,25 @@
     transform: translateX(-50%);
     border-width: 6px 6px 0;
     border-style: solid;
-    border-color: $primary transparent transparent;
+    border-color: variables.$primary transparent transparent;
     display: block;
     width: 0;
   }
 
   &:hover {
-    background-color: $primary-dark;
+    background-color: variables.$primary-dark;
     transform: translate(-50%, -105%) scale(1.08);
     z-index: 20;
   }
 
   &.active {
-    background-color: $success;
+    background-color: variables.$success;
     border-color: white;
-    box-shadow: 0 0 15px rgba($success, 0.6);
+    box-shadow: 0 0 15px rgba(variables.$success, 0.6);
     z-index: 25;
 
     &::after {
-      border-color: $success transparent transparent;
+      border-color: variables.$success transparent transparent;
     }
   }
 
@@ -129,13 +129,13 @@
   bottom: 12px;
   left: 12px;
   right: 12px;
-  background-color: rgba($surface, 0.85);
+  background-color: rgba(variables.$surface, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba($border, 0.8);
-  border-radius: $radius-xl;
+  border: 1px solid rgba(variables.$border, 0.8);
+  border-radius: variables.$radius-xl;
   padding: 12px;
-  box-shadow: $shadow;
+  box-shadow: variables.$shadow;
   display: flex;
   gap: 12px;
   z-index: 30;
@@ -144,7 +144,7 @@
   .thumbnail {
     width: 90px;
     height: 90px;
-    border-radius: $radius-md;
+    border-radius: variables.$radius-md;
     overflow: hidden;
     flex-shrink: 0;
 
@@ -180,7 +180,7 @@
       }
 
       .priceLabel {
-        color: $primary;
+        color: variables.$primary;
         font-weight: 700;
         font-size: 13.5px;
         white-space: nowrap;
@@ -189,7 +189,7 @@
 
     .address {
       font-size: 11px;
-      color: $text-secondary;
+      color: variables.$text-secondary;
       display: flex;
       align-items: center;
       gap: 3px;
@@ -217,18 +217,18 @@
       }
 
       .btnDetail {
-        background-color: $primary;
+        background-color: variables.$primary;
         color: white;
 
         &:hover {
-          background-color: $primary-dark;
+          background-color: variables.$primary-dark;
         }
       }
 
       .btnDismiss {
         background-color: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba($border, 0.6);
-        color: $text-secondary;
+        border: 1px solid rgba(variables.$border, 0.6);
+        color: variables.$text-secondary;
 
         &:hover {
           background-color: rgba(255, 255, 255, 0.15);

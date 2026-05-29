@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Search, Sliders, X, Heart, MapPin, RefreshCw, Smile, Map } from 'lucide-react';
+import { useAiRoomsQuery } from '../api/helper/useAiRoomsQuery';
 import { RootState } from '../store';
 import { toggleFavorite } from '../store/authSlice';
 import { addMatch } from '../store/matchSlice';
-import { 
-  setSelectedRoomIdForDetail, 
-  setShowFilters, 
-  toggleMapView, 
+import {
+  setSelectedRoomIdForDetail,
+  setShowFilters,
+  toggleMapView,
   showToast,
-  setActiveTab
+  setActiveTab,
+  handleDialogContent
 } from '../store/uiSlice';
 import { mockRooms } from '../data/mockRooms';
 import styles from './HomeFeedView.module.scss';
@@ -19,12 +21,65 @@ export default function HomeFeedView() {
   const dispatch = useDispatch();
   const savedRoomIds = useSelector((state: RootState) => state.auth.savedRoomIds);
   const { mapViewActive, activeSubView } = useSelector((state: RootState) => state.ui);
-  
+
+  const filters = useSelector((state: RootState) => state.filters);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [searchWord, setSearchWord] = useState('');
 
+  // Local state variable for recommended rooms matching the user's example style
+  const [listRooms, setListRooms] = useState<any[]>([]);
+
+  // Build filter criteria
+  const criteria = {
+    minBudget: filters.minBudget,
+    maxBudget: filters.maxBudget,
+    locationQuery: filters.locationQuery,
+    notes: filters.notes,
+    selectedAmenities: filters.selectedAmenities,
+    rentalMode: filters.rentalMode,
+  };
+
+  // Call search helper hook containing useQuery to fetch recommended rooms
+  const {
+    data: dataListAiRooms,
+    isFetching: isFetchingAiRooms,
+    refetch,
+  } = useAiRoomsQuery(criteria);
+
+  // Sync query data with local state rooms list exactly matching the user structure template
+  useEffect(() => {
+    if (!dataListAiRooms) {
+      setListRooms(mockRooms);
+      return;
+    }
+    if (dataListAiRooms.statusCode === 0) {
+      console.log('run');
+      setListRooms(
+        dataListAiRooms.data.map((item) => {
+          return {
+            ...item.room!,
+            aiMatchScore: item.matchScore,
+            aiReason: item.reason,
+
+          };
+        })
+      );
+    } else {
+      setListRooms([]);
+      dispatch(
+        handleDialogContent({
+          title: 'Thông báo',
+          contentPopup: dataListAiRooms.message,
+          buttonLeft: 'Đóng',
+          buttonRight: '',
+        })
+      );
+    }
+  }, [dataListAiRooms, dispatch]);
+
   // 1. Filter overall lists by search keyword matching room districts or titles
-  const filteredRooms = mockRooms.filter(room => {
+  const filteredRooms = listRooms.filter(room => {
     const matchQuery = searchWord.toLowerCase().trim();
     if (!matchQuery) return true;
     return (
@@ -50,7 +105,7 @@ export default function HomeFeedView() {
     if (isLast) return;
     const room = activeRoom;
     const alreadySaved = savedRoomIds.includes(room.id);
-    
+
     // Toggle Redux Favorite
     if (!alreadySaved) {
       dispatch(toggleFavorite(room.id));
@@ -94,14 +149,14 @@ export default function HomeFeedView() {
 
   return (
     <div className={styles.homeContainer} id="home-feed-dashboard">
-      
+
       {/* Dynamic Search top container */}
       <div className={styles.searchBar}>
         <div className={styles.searchBox}>
           <Search size={18} className={styles.searchIcon} />
-          <input 
-            type="text" 
-            placeholder="Tìm kiếm theo khu vực..." 
+          <input
+            type="text"
+            placeholder="Tìm kiếm theo khu vực..."
             value={searchWord}
             onChange={(e) => {
               setSearchWord(e.target.value);
@@ -110,8 +165,8 @@ export default function HomeFeedView() {
             id="home-search-input"
           />
         </div>
-        <button 
-          className={styles.btnFilterToggle} 
+        <button
+          className={styles.btnFilterToggle}
           onClick={() => dispatch(setActiveTab('explore'))}
           title="Bộ lọc nâng cao"
           id="btn-filter-drawer-header"
@@ -140,15 +195,15 @@ export default function HomeFeedView() {
         <div className={styles.deckContainer}>
           <div className={styles.swipeCardWrapper}>
             <div className={styles.swipeCard} id={`swipe-card-${activeRoom.id}`}>
-              
+
               {/* Cover Image Slider and status badges */}
-              <div 
-                className={styles.imageSection} 
+              <div
+                className={styles.imageSection}
                 onClick={() => handleRoomClick(activeRoom.id)}
                 title="Nhấn để xem chi tiết"
               >
                 <img src={activeRoom.images[0]} alt={activeRoom.title} />
-                
+
                 {activeRoom.isVerified && (
                   <span className={styles.verifiedBadge}>
                     ĐÃ XÁC MINH
@@ -163,16 +218,16 @@ export default function HomeFeedView() {
 
               {/* Floating heart/cancel actions on image border junction */}
               <div className={styles.actionBubbles} onClick={(e) => e.stopPropagation()}>
-                <button 
-                  className={`${styles.btnAction} ${styles.dislike}`} 
+                <button
+                  className={`${styles.btnAction} ${styles.dislike}`}
                   onClick={(e) => { e.stopPropagation(); handleDislike(); }}
                   title="Bỏ qua"
                   id="btn-action-dislike"
                 >
                   <X size={24} />
                 </button>
-                <button 
-                  className={`${styles.btnAction} ${styles.like} ${savedRoomIds.includes(activeRoom.id) ? styles.liked : ''}`} 
+                <button
+                  className={`${styles.btnAction} ${styles.like} ${savedRoomIds.includes(activeRoom.id) ? styles.liked : ''}`}
                   onClick={(e) => { e.stopPropagation(); handleLike(); }}
                   title="Match & Lưu"
                   id="btn-action-like"
@@ -193,11 +248,34 @@ export default function HomeFeedView() {
                   </div>
                   <div className={styles.priceContainer}>
                     <span className={styles.priceValue}>
-                      {activeRoom.id === 'room_1' ? '$850' : activeRoom.id === 'room_2' ? '$620' : activeRoom.id === 'room_3' ? '$1,200' : activeRoom.id === 'room_4' ? '$750' : '$480'}
+                      {activeRoom.price.toLocaleString('vi-VN')}
                     </span>
-                    <span className={styles.priceUnit}>/tháng</span>
+                    <span className={styles.priceUnit}>đ/tháng</span>
                   </div>
                 </div>
+
+                {/* AI Recommendation Banner */}
+                {activeRoom.aiMatchScore && (
+                  <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                    background: 'rgba(2, 87, 205, 0.05)',
+                    padding: '8px 12px',
+                    borderRadius: '8px',
+                    border: '1px dashed rgba(2, 87, 205, 0.2)',
+                    marginTop: '16px', // Beautiful spacing from the location topLine
+                    marginBottom: '10px'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <Smile size={14} color="#0257cd" />
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#0257cd' }}>Gợi ý bởi AI: Phù hợp {activeRoom.aiMatchScore}%</span>
+                    </div>
+                    <p style={{ fontSize: '10.5px', color: '#475569', margin: 0, fontStyle: 'italic', textAlign: 'left', lineHeight: '1.45' }}>
+                      "{activeRoom.aiReason}"
+                    </p>
+                  </div>
+                )}
 
                 <div className={styles.tagsContainer}>
                   <span className={styles.tag}>Full nội thất</span>

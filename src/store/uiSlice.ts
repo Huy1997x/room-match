@@ -7,6 +7,13 @@ interface ToastState {
   type: 'success' | 'info' | 'error';
 }
 
+export interface DialogState {
+  title: string;
+  contentPopup: string;
+  buttonLeft: string;
+  buttonRight: string;
+}
+
 interface UiState {
   activeTab: TabType;
   selectedRoomIdForDetail: string | null;
@@ -16,6 +23,7 @@ interface UiState {
   activeSubView: 'welcome' | 'questionnaire' | 'region_selector' | 'main' | 'chat_room' | 'booking_success' | 'edit_profile';
   toast: ToastState | null;
   mapViewActive: boolean; // Mocks switching between List/Swipe and Map View
+  dialog: DialogState | null; // Dialog modal for alerts and notices
 }
 
 const initialState: UiState = {
@@ -26,7 +34,8 @@ const initialState: UiState = {
   userLoggedIn: false, // Start at login
   activeSubView: 'welcome',
   toast: null,
-  mapViewActive: false
+  mapViewActive: false,
+  dialog: null
 };
 
 const uiSlice = createSlice({
@@ -70,6 +79,9 @@ const uiSlice = createSlice({
     hideToast(state) {
       state.toast = null;
     },
+    handleDialogContent(state, action: PayloadAction<DialogState | null>) {
+      state.dialog = action.payload;
+    },
     resetAppState(state) {
       state.activeTab = 'home';
       state.selectedRoomIdForDetail = null;
@@ -79,12 +91,14 @@ const uiSlice = createSlice({
       state.activeSubView = 'welcome';
       state.toast = null;
       state.mapViewActive = false;
+      state.dialog = null;
     },
     logOutUser(state) {
       state.userLoggedIn = false;
       state.isOnboarding = true;
       state.activeSubView = 'welcome';
       state.activeTab = 'home';
+      state.dialog = null;
     }
   }
 });
@@ -100,6 +114,7 @@ export const {
   toggleMapView,
   showToast,
   hideToast,
+  handleDialogContent,
   resetAppState,
   logOutUser
 } = uiSlice.actions;

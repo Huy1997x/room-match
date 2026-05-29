@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .detailContainer {
   display: flex;
@@ -24,8 +24,8 @@
 /* Custom top brand header matching Home Header look and feel */
 .customHeader {
   height: 52px;
-  background-color: $surface;
-  border-bottom: 1px solid rgba($border, 0.4);
+  background-color: variables.$surface;
+  border-bottom: 1px solid rgba(variables.$border, 0.4);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -495,7 +495,7 @@
     .btnMapRedirect {
       width: 100%;
       height: 40px;
-      background-color: $surface;
+      background-color: variables.$surface;
       border: 1.5px solid #0257cd;
       color: #0257cd;
       border-radius: 8px;
@@ -553,7 +553,7 @@
 /* Sticky Bottom footer CTA drawer - properly fixed inside flex layout wrapper */
 .stickyCtaFooter {
   height: 80px;
-  background-color: $surface;
+  background-color: variables.$surface;
   border-top: 1px solid rgba(229, 231, 235, 0.8);
   display: flex;
   align-items: center;
@@ -567,7 +567,7 @@
     height: 48px;
     border-radius: 10px;
     border: 1.5px solid #e2e8f0;
-    background-color: $surface;
+    background-color: variables.$surface;
     color: #475569;
     display: flex;
     align-items: center;

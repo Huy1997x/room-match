@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .container {
   width: 100%;
@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  background-color: $surface; // #ffffff
+  background-color: variables.$surface; // #ffffff
   border-bottom: 1px solid rgba(15, 23, 42, 0.06);
 
   .backBtn {
@@ -71,7 +71,7 @@
   height: 100px;
   border-radius: 50%;
   cursor: pointer;
-  background-color: $surface;
+  background-color: variables.$surface;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   padding: 3px;
   display: flex;
@@ -131,9 +131,9 @@
 .textInputField {
   width: 100%;
   height: 48px;
-  background-color: $surface;
+  background-color: variables.$surface;
   border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: $radius-md;
+  border-radius: variables.$radius-md;
   padding: 0 16px;
   font-size: 14px;
   font-weight: 500;
@@ -153,9 +153,9 @@
 
 .textareaInputField {
   width: 100%;
-  background-color: $surface;
+  background-color: variables.$surface;
   border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: $radius-md;
+  border-radius: variables.$radius-md;
   padding: 14px 16px;
   font-size: 14.5px;
   line-height: 1.5;
@@ -250,7 +250,7 @@
 }
 
 .tagInlineInput {
-  background-color: $surface;
+  background-color: variables.$surface;
   border: 1px solid #0257cd;
   color: #1e293b;
   border-radius: 20px;
@@ -283,7 +283,7 @@
 /* Square verified badge banner description */
 .verifiedBlueShieldBanner {
   background-color: #eff6ff; // Soft blue card frame
-  border-radius: $radius-md;
+  border-radius: variables.$radius-md;
   border: 1px solid rgba(#3b82f6, 0.1);
   padding: 16px;
   display: flex;

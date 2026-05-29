@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .bottomNav {
   position: absolute;
@@ -9,10 +9,10 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background: rgba($surface, 0.85);
+  background: rgba(variables.$surface, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid rgba($border, 0.5);
+  border-top: 1px solid rgba(variables.$border, 0.5);
   padding-bottom: env(safe-area-inset-bottom, 10px);
   z-index: 100;
 
@@ -28,12 +28,12 @@
     border: none;
     outline: none;
     cursor: pointer;
-    color: $text-muted;
+    color: variables.$text-muted;
     transition: all 0.2s ease;
     position: relative;
 
     &:hover {
-      color: $text-secondary;
+      color: variables.$text-secondary;
     }
 
     .iconWrapper {
@@ -53,15 +53,15 @@
     }
 
     &.active {
-      color: $primary;
+      color: variables.$primary;
 
       .iconWrapper {
-        background: rgba($primary, 0.15);
-        color: $primary;
+        background: rgba(variables.$primary, 0.15);
+        color: variables.$primary;
       }
 
       .label {
-        color: $primary;
+        color: variables.$primary;
         font-weight: 600;
       }
     }
@@ -70,7 +70,7 @@
       position: absolute;
       top: 4px;
       right: 12px;
-      background-color: $error;
+      background-color: variables.$error;
       color: white;
       font-size: 9px;
       font-weight: bold;
@@ -81,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid $surface;
+      border: 1.5px solid variables.$surface;
     }
   }
 }

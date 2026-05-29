@@ -1,28 +1,31 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { 
-  Building, 
-  Building2, 
-  Home as HomeIcon, 
-  SlidersHorizontal, 
-  ChevronDown, 
-  ShieldCheck, 
-  PawPrint, 
-  Snowflake, 
-  Car, 
-  Tv, 
-  Wifi, 
+import {
+  Building,
+  Building2,
+  Home as HomeIcon,
+  SlidersHorizontal,
+  ChevronDown,
+  ShieldCheck,
+  PawPrint,
+  Snowflake,
+  Car,
+  Tv,
+  Wifi,
   Clock,
   ArrowLeft,
-  RotateCcw
+  RotateCcw,
+  ArrowRight
 } from 'lucide-react';
 import { RootState } from '../store';
-import { 
-  setBudget, 
-  toggleAmenity, 
-  setRentalMode, 
+import {
+  setBudget,
+  setMinBudget,
+  setMaxBudget,
+  toggleAmenity,
+  setRentalMode,
   setRegion,
-  resetFilters 
+  resetFilters
 } from '../store/filterSlice';
 import { setActiveTab, showToast } from '../store/uiSlice';
 import styles from './ExploreView.module.scss';
@@ -36,7 +39,8 @@ export default function ExploreView() {
   const [localDistrict, setLocalDistrict] = useState(filters.district || 'Quận 1');
   const [localWard, setLocalWard] = useState(filters.ward || 'Phường Bến Nghé');
   const [localStreet, setLocalStreet] = useState(filters.street || '');
-  const [localBudget, setLocalBudget] = useState(filters.budget || 5000000);
+  const [localMinBudget, setLocalMinBudget] = useState(filters.minBudget || 3000000);
+  const [localMaxBudget, setLocalMaxBudget] = useState(filters.maxBudget || 7000000);
   const [localRentalMode, setLocalRentalMode] = useState<"private_room" | "roommate" | null>(filters.rentalMode || "private_room");
 
   // Dropdown lists to make the selector lively and functional
@@ -71,7 +75,8 @@ export default function ExploreView() {
       ward: localWard,
       street: localStreet
     }));
-    dispatch(setBudget(localBudget));
+    dispatch(setMinBudget(localMinBudget));
+    dispatch(setMaxBudget(localMaxBudget));
     dispatch(setRentalMode(localRentalMode));
 
     // Change tab back to home (Swiping Feed)
@@ -84,7 +89,8 @@ export default function ExploreView() {
     setLocalDistrict('Quận 1');
     setLocalWard('Phường Bến Nghé');
     setLocalStreet('');
-    setLocalBudget(5000000);
+    setLocalMinBudget(3000000);
+    setLocalMaxBudget(7000000);
     setLocalRentalMode('private_room');
     dispatch(resetFilters());
     dispatch(showToast({ message: 'Đã thiết lập lại bộ lọc mặc định', type: 'info' }));
@@ -96,29 +102,29 @@ export default function ExploreView() {
   };
 
   const budgetQuickOptions = [
-    { label: '< 3tr', maxVal: 3000000 },
-    { label: '3-5tr', maxVal: 5000000 },
-    { label: '5-7tr', maxVal: 7000000 },
-    { label: '7-10tr', maxVal: 10000000 },
-    { label: 'Tất cả', maxVal: 20000000 },
+    { label: '< 3tr', minVal: 1000000, maxVal: 3000000 },
+    { label: '3-5tr', minVal: 3000000, maxVal: 5000000 },
+    { label: '5-7tr', minVal: 5000000, maxVal: 7000000 },
+    { label: '7-10tr', minVal: 7000000, maxVal: 10000000 },
+    { label: 'Tất cả', minVal: 1000000, maxVal: 20000000 },
   ];
 
   return (
     <div className={styles.container} id="explore-filters-screen">
-      
+
       {/* Navigation / Header */}
       <div className={styles.navigationHeader}>
-        <button 
-          className={styles.backBtn} 
-          onClick={() => dispatch(setActiveTab('home'))} 
+        <button
+          className={styles.backBtn}
+          onClick={() => dispatch(setActiveTab('home'))}
           title="Về Trang chủ"
           id="back-filters-btn"
         >
           <ArrowLeft size={20} />
         </button>
         <span className={styles.navTitle}>Bộ lọc tìm kiếm</span>
-        <button 
-          className={styles.resetTextLink} 
+        <button
+          className={styles.resetTextLink}
           onClick={handleReset}
           title="Làm mới bộ lọc"
           id="reset-filters-link"
@@ -138,12 +144,12 @@ export default function ExploreView() {
         {/* VỊ TRÍ (LOCATION) */}
         <div className={styles.sectionBlock}>
           <h5 className={styles.sectionLabel}>VỊ TRÍ</h5>
-          
+
           {/* Tỉnh / Thành phố */}
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>Tỉnh / Thành phố</span>
-            <div 
-              className={styles.dropdownSelector} 
+            <div
+              className={styles.dropdownSelector}
               onClick={() => setOpenDropdown(openDropdown === 'city' ? null : 'city')}
               id="city-dropdown-trigger"
             >
@@ -157,8 +163,8 @@ export default function ExploreView() {
             {openDropdown === 'city' && (
               <div className={styles.dropdownMenu}>
                 {cities.map((c, i) => (
-                  <div 
-                    key={i} 
+                  <div
+                    key={i}
                     className={`${styles.dropdownItem} ${localCity === c ? styles.selectedItem : ''}`}
                     onClick={() => {
                       setLocalCity(c);
@@ -175,8 +181,8 @@ export default function ExploreView() {
           {/* Quận / Huyện */}
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>Quận / Huyện</span>
-            <div 
-              className={styles.dropdownSelector} 
+            <div
+              className={styles.dropdownSelector}
               onClick={() => setOpenDropdown(openDropdown === 'district' ? null : 'district')}
               id="district-dropdown-trigger"
             >
@@ -190,8 +196,8 @@ export default function ExploreView() {
             {openDropdown === 'district' && (
               <div className={styles.dropdownMenu}>
                 {districts.map((d, i) => (
-                  <div 
-                    key={i} 
+                  <div
+                    key={i}
                     className={`${styles.dropdownItem} ${localDistrict === d ? styles.selectedItem : ''}`}
                     onClick={() => {
                       setLocalDistrict(d);
@@ -211,8 +217,8 @@ export default function ExploreView() {
           {/* Phường / Xã */}
           <div className={styles.inputGroup}>
             <span className={styles.inputLabel}>Phường / Xã</span>
-            <div 
-              className={styles.dropdownSelector} 
+            <div
+              className={styles.dropdownSelector}
               onClick={() => setOpenDropdown(openDropdown === 'ward' ? null : 'ward')}
               id="ward-dropdown-trigger"
             >
@@ -226,8 +232,8 @@ export default function ExploreView() {
             {openDropdown === 'ward' && (
               <div className={styles.dropdownMenu}>
                 {getWards().map((w, i) => (
-                  <div 
-                    key={i} 
+                  <div
+                    key={i}
                     className={`${styles.dropdownItem} ${localWard === w ? styles.selectedItem : ''}`}
                     onClick={() => {
                       setLocalWard(w);
@@ -248,8 +254,8 @@ export default function ExploreView() {
               <div className={`${styles.iconPreWrapper} ${styles.iconStreet}`}>
                 <SlidersHorizontal size={14} />
               </div>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 value={localStreet}
                 onChange={(e) => setLocalStreet(e.target.value)}
                 placeholder="Nhập tên đường..."
@@ -266,18 +272,21 @@ export default function ExploreView() {
           <div className={styles.sectionHeaderRow}>
             <h5 className={styles.sectionLabel}>NGÂN SÁCH</h5>
             <span className={styles.budgetValueBadge}>
-              0 VNĐ - {formatBudgetLabel(localBudget)} VNĐ
+              {formatBudgetLabel(localMinBudget)} - {formatBudgetLabel(localMaxBudget)}
             </span>
           </div>
 
           {/* Fast budget quick options row */}
           <div className={styles.quickBudgetRow}>
             {budgetQuickOptions.map((opt, i) => {
-              const isSelected = localBudget === opt.maxVal;
+              const isSelected = localMinBudget === opt.minVal && localMaxBudget === opt.maxVal;
               return (
-                <button 
+                <button
                   key={i}
-                  onClick={() => setLocalBudget(opt.maxVal)}
+                  onClick={() => {
+                    setLocalMinBudget(opt.minVal);
+                    setLocalMaxBudget(opt.maxVal);
+                  }}
                   className={`${styles.quickBudgetBtn} ${isSelected ? styles.selected : ''}`}
                   type="button"
                   id={`budget-quick-btn-${i}`}
@@ -288,20 +297,45 @@ export default function ExploreView() {
             })}
           </div>
 
-          {/* Slider track component */}
+          {/* Slider track component (Dual thumb on single track) */}
           <div className={styles.sliderGroup}>
-            <input 
-              type="range"
-              min="1000000"
-              max="20000000"
-              step="50000"
-              value={localBudget}
-              onChange={(e) => setLocalBudget(Number(e.target.value))}
-              className={styles.mainSliderBar}
-              id="budget-range-slider-bar"
-            />
+            <div className={styles.dualSliderContainer}>
+              <div
+                className={styles.sliderTrack}
+                style={{
+                  background: `linear-gradient(to right, rgba(15, 23, 42, 0.08) ${((localMinBudget - 1000000) / 19000000) * 100}%, #0257cd ${((localMinBudget - 1000000) / 19000000) * 100}%, #0257cd ${((localMaxBudget - 1000000) / 19000000) * 100}%, rgba(15, 23, 42, 0.08) ${((localMaxBudget - 1000000) / 19000000) * 100}%)`
+                }}
+              />
+              <input
+                type="range"
+                min="1000000"
+                max="20000000"
+                step="100000"
+                value={localMinBudget}
+                onChange={(e) => {
+                  const val = Math.min(Number(e.target.value), localMaxBudget - 500000);
+                  setLocalMinBudget(val);
+                }}
+                className={styles.sliderInput}
+                id="budget-min-range-slider-bar"
+              />
+              <input
+                type="range"
+                min="1000000"
+                max="20000000"
+                step="100000"
+                value={localMaxBudget}
+                onChange={(e) => {
+                  const val = Math.max(Number(e.target.value), localMinBudget + 500000);
+                  setLocalMaxBudget(val);
+                }}
+                className={styles.sliderInput}
+                id="budget-max-range-slider-bar"
+              />
+            </div>
+
             <div className={styles.sliderCaptions}>
-              <span>Min: 0 VNĐ</span>
+              <span>Min: 1tr VNĐ</span>
               <span>Max: 20tr VNĐ</span>
             </div>
           </div>
@@ -311,12 +345,12 @@ export default function ExploreView() {
         {/* TIỆN ÍCH (AMENITIES) */}
         <div className={styles.sectionBlock}>
           <h5 className={styles.sectionLabel}>TIỆN ÍCH</h5>
-          
+
           <div className={styles.amenitiesGrid}>
             {amenitiesList.map((item, i) => {
               const isSelected = filters.selectedAmenities.includes(item.reduxKey);
               return (
-                <div 
+                <div
                   key={i}
                   className={`${styles.amenityCard} ${isSelected ? styles.activeAmenity : ''}`}
                   onClick={() => dispatch(toggleAmenity(item.reduxKey))}
@@ -333,9 +367,9 @@ export default function ExploreView() {
         {/* HÌNH THỨC THUÊ (RENTAL STYLE) */}
         <div className={styles.sectionBlock}>
           <h5 className={styles.sectionLabel}>HÌNH THỨC THUÊ</h5>
-          
+
           <div className={styles.segmentedControl}>
-            <button 
+            <button
               className={`${styles.segmentBtn} ${localRentalMode === 'private_room' ? styles.activeSegment : ''}`}
               onClick={() => setLocalRentalMode('private_room')}
               type="button"
@@ -343,7 +377,7 @@ export default function ExploreView() {
             >
               Phòng riêng
             </button>
-            <button 
+            <button
               className={`${styles.segmentBtn} ${localRentalMode === 'roommate' ? styles.activeSegment : ''}`}
               onClick={() => setLocalRentalMode('roommate')}
               type="button"
@@ -363,18 +397,16 @@ export default function ExploreView() {
           </div>
         </div>
 
-      </div>
-
-      {/* Footer sticky filter button */}
-      <div className={styles.footerStickyActionZone}>
-        <button 
-          className={styles.applyFiltersBtn} 
+        {/* Non-sticky submit button at the bottom of the scrollable area */}
+        <button
+          className={styles.applyFiltersBtn}
           onClick={handleApply}
           id="apply-filter-cta-btn"
         >
-          <SlidersHorizontal size={18} />
-          <span>Áp dụng bộ lọc</span>
+          <span>Tìm phòng ngay</span>
+          <ArrowRight size={18} />
         </button>
+
       </div>
 
     </div>

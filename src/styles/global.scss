@@ -1,5 +1,5 @@
 // styles/global.scss
-@import './variables.scss';
+@use 'variables.scss';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
 
 * {
@@ -10,8 +10,8 @@
 }
 
 body {
-  background-color: $bg;
-  color: $text-primary;
+  background-color: variables.$bg;
+  color: variables.$text-primary;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   height: 100vh;
@@ -27,16 +27,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba($bg, 0.4);
+  background: rgba(variables.$bg, 0.4);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba($text-muted, 0.4);
-  border-radius: $radius-sm;
+  background: rgba(variables.$text-muted, 0.4);
+  border-radius: variables.$radius-sm;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba($primary, 0.6);
+  background: rgba(variables.$primary, 0.6);
 }
 
 /* Direct Mobile-first layout container centering on desktop */
@@ -60,7 +60,7 @@ body {
 .appScreen {
   display: flex;
   flex-direction: column;
-  background-color: $bg;
+  background-color: variables.$bg;
   height: 100vh;
   width: 100%;
   max-width: 480px; /* Centered mobile viewport size on desktop */
@@ -88,7 +88,7 @@ body {
   padding: 0 24px;
   font-size: 12px;
   font-weight: 500;
-  color: $text-secondary;
+  color: variables.$text-secondary;
   z-index: 90;
   pointer-events: none;
   
@@ -105,12 +105,12 @@ body {
 
 /* Glassmorphism card utility */
 .glassCard {
-  background: rgba($surface, 0.7);
+  background: rgba(variables.$surface, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba($border, 0.6);
-  border-radius: $radius-lg;
-  box-shadow: $shadow;
+  border: 1px solid rgba(variables.$border, 0.6);
+  border-radius: variables.$radius-lg;
+  box-shadow: variables.$shadow;
 }
 
 /* Utility layout styles */
@@ -118,19 +118,19 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: $success;
-  box-shadow: 0 0 0 rgba($success, 0.4);
+  background-color: variables.$success;
+  box-shadow: 0 0 0 rgba(variables.$success, 0.4);
   animation: pulseAnim 2s infinite;
 }
 
 @keyframes pulseAnim {
   0% {
-    box-shadow: 0 0 0 0px rgba($success, 0.7);
+    box-shadow: 0 0 0 0px rgba(variables.$success, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba($success, 0%);
+    box-shadow: 0 0 0 6px rgba(variables.$success, 0%);
   }
   100% {
-    box-shadow: 0 0 0 0px rgba($success, 0%);
+    box-shadow: 0 0 0 0px rgba(variables.$success, 0%);
   }
 }

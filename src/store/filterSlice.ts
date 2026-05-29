@@ -2,6 +2,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface FilterState {
   budget: number;
+  minBudget: number;
+  maxBudget: number;
   locationQuery: string;
   notes: string;
   selectedAmenities: string[];
@@ -14,7 +16,9 @@ interface FilterState {
 }
 
 const initialState: FilterState = {
-  budget: 5000000,
+  budget: 7000000,
+  minBudget: 3000000,
+  maxBudget: 7000000,
   locationQuery: 'Quận 1, Quận 7...',
   notes: 'Tầng cao, có ban công, gần trạm xe buýt...',
   selectedAmenities: ['Cần máy lạnh', 'Có chỗ đậu xe'],
@@ -30,6 +34,14 @@ const filterSlice = createSlice({
   initialState,
   reducers: {
     setBudget(state, action: PayloadAction<number>) {
+      state.budget = action.payload;
+      state.maxBudget = action.payload;
+    },
+    setMinBudget(state, action: PayloadAction<number>) {
+      state.minBudget = action.payload;
+    },
+    setMaxBudget(state, action: PayloadAction<number>) {
+      state.maxBudget = action.payload;
       state.budget = action.payload;
     },
     setLocationQuery(state, action: PayloadAction<string>) {
@@ -60,6 +72,8 @@ const filterSlice = createSlice({
 
 export const {
   setBudget,
+  setMinBudget,
+  setMaxBudget,
   setLocationQuery,
   setNotes,
   toggleAmenity,
@@ -69,3 +83,4 @@ export const {
 } = filterSlice.actions;
 
 export default filterSlice.reducer;
+

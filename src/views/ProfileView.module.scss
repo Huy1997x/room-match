@@ -1,4 +1,4 @@
-@import '../styles/variables.scss';
+@use '../styles/variables.scss';
 
 .container {
   display: flex;
@@ -14,7 +14,7 @@
 
 /* 1. Main Profile Top Card */
 .profileCard {
-  background-color: $surface; // #ffffff
+  background-color: variables.$surface; // #ffffff
   border-radius: 24px;
   border: 1px solid rgba(15, 23, 42, 0.04);
   padding: 28px 18px 24px;
@@ -29,7 +29,7 @@
   height: 102px;
   border-radius: 50%;
   padding: 4px;
-  background-color: $surface;
+  background-color: variables.$surface;
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
   display: flex;
   align-items: center;
@@ -87,7 +87,7 @@
 
 /* 2. Account Settings Box Card */
 .settingsCard {
-  background-color: $surface;
+  background-color: variables.$surface;
   border-radius: 20px;
   border: 1px solid rgba(15, 23, 42, 0.04);
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.02);
@@ -99,7 +99,7 @@
 .settingsHeader {
   padding: 16px 16px 12px;
   text-align: left;
-  border-bottom: 1px solid rgba($border, 0.5);
+  border-bottom: 1px solid rgba(variables.$border, 0.5);
 
   h4 {
     font-size: 15px;
@@ -124,7 +124,7 @@
   justify-content: space-between;
   cursor: pointer;
   transition: background-color 0.15s ease;
-  border-bottom: 1px solid rgba($border, 0.5);
+  border-bottom: 1px solid rgba(variables.$border, 0.5);
 
   &:last-child {
     border-bottom: none;
